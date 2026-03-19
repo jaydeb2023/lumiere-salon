@@ -1,0 +1,22 @@
+{
+  "name": "lumiere-salon-spa",
+  "version": "1.0.0",
+  "description": "Lumière Luxury Salon & Spa — Official Website, Kolkata",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "salon",
+    "spa",
+    "luxury",
+    "kolkata",
+    "beauty"
+  ],
+  "author": "Evynta",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.0"
+  }
+}

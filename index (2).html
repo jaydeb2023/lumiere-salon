@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumière — Luxury Salon & Spa, Kolkata</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--black:#0a0a0a;--black2:#111111;--gold:#c9a84c;--gold-light:#e8c96a;--gold-pale:#f5e8c0;--pink:#f2ddd9;--white:#fdf8f4;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none;}
+.cursor{width:10px;height:10px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;opacity:.5;}
+.cursor-ring.hover{width:54px;height:54px;opacity:.8;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:var(--black2);}::-webkit-scrollbar-thumb{background:var(--gold);}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:22px 56px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(10,10,10,.97) 0%,transparent 100%);backdrop-filter:blur(4px);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;}
+.nav-logo span{font-style:italic;color:var(--gold-light);}
+.nav-links{display:flex;gap:30px;}
+.nav-links a{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:.6;transition:opacity .3s,color .3s;cursor:none;}
+.nav-links a:hover{opacity:1;color:var(--gold-light);}
+.nav-cta{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--black);background:var(--gold);padding:11px 24px;text-decoration:none;transition:background .3s;cursor:none;}
+.nav-cta:hover{background:var(--gold-light);}
+#hero{min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 80% 50%,rgba(201,168,76,.09),transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(212,165,160,.07),transparent 60%),linear-gradient(135deg,#0a0a0a,#111008 50%,#0a0a0a);}
+.hero-lines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 30%,transparent 80%);}
+.hero-orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;}
+.hero-orb-1{width:500px;height:500px;background:radial-gradient(circle,rgba(201,168,76,.12),transparent 70%);right:-100px;top:50%;animation:orbf1 8s ease-in-out infinite;}
+.hero-orb-2{width:300px;height:300px;background:radial-gradient(circle,rgba(212,165,160,.1),transparent 70%);left:5%;bottom:10%;animation:orbf2 10s ease-in-out infinite;}
+@keyframes orbf1{0%,100%{transform:translateY(-50%) scale(1);}50%{transform:translateY(-56%) scale(1.06);}}
+@keyframes orbf2{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+.hero-content{position:relative;z-index:2;padding:0 56px;max-width:720px;animation:heroin 1.4s cubic-bezier(.22,1,.36,1) forwards;opacity:0;}
+@keyframes heroin{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+.hero-pre{font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;display:flex;align-items:center;gap:14px;}
+.hero-pre::before{content:'';display:block;width:44px;height:1px;background:var(--gold);}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,8vw,96px);font-weight:300;line-height:1.05;margin-bottom:28px;}
+.hero-title em{font-style:italic;color:var(--gold-light);display:block;}
+.hero-sub{font-size:14px;line-height:1.8;color:rgba(253,248,244,.56);max-width:440px;margin-bottom:46px;}
+.hero-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;}
+.btn-primary{background:var(--gold);color:var(--black);padding:15px 38px;font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:background .3s,transform .3s;display:inline-block;cursor:none;}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-2px);}
+.btn-ghost{color:var(--white);font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:10px;opacity:.6;transition:opacity .3s;cursor:none;}
+.btn-ghost:hover{opacity:1;}
+.btn-ghost::after{content:'→';font-size:18px;color:var(--gold);transition:transform .3s;}
+.btn-ghost:hover::after{transform:translateX(6px);}
+.hero-badge{position:absolute;right:56px;bottom:76px;width:118px;height:118px;z-index:2;animation:spinslow 18s linear infinite;}
+.hero-badge svg{width:100%;height:100%;}
+@keyframes spinslow{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.hero-badge-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--gold);animation:spinslow 18s linear infinite reverse;}
+.marquee-wrap{overflow:hidden;border-top:1px solid rgba(201,168,76,.15);border-bottom:1px solid rgba(201,168,76,.15);padding:18px 0;background:rgba(201,168,76,.02);}
+.marquee-track{display:flex;gap:54px;animation:marquee 25s linear infinite;white-space:nowrap;width:max-content;}
+.marquee-item{font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:rgba(201,168,76,.5);display:flex;align-items:center;gap:22px;}
+.marquee-item::after{content:'✦';color:var(--gold);font-style:normal;font-size:9px;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+section{padding:110px 56px;}
+.section-label{font-size:10px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:14px;margin-bottom:18px;}
+.section-label::before{content:'';width:28px;height:1px;background:var(--gold);display:block;}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,5vw,58px);font-weight:300;line-height:1.1;margin-bottom:14px;}
+.section-title em{font-style:italic;color:var(--gold-light);}
+/* SERVICES */
+#services{background:var(--black2);}
+.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(201,168,76,.08);margin-top:54px;border:1px solid rgba(201,168,76,.08);}
+.service-card{background:var(--black2);padding:46px 30px;position:relative;overflow:hidden;transition:background .4s;cursor:none;}
+.service-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,168,76,.06),transparent 60%);opacity:0;transition:opacity .4s;}
+.service-card:hover{background:#141410;}
+.service-card:hover::before{opacity:1;}
+.service-icon{font-size:32px;margin-bottom:22px;display:block;transition:transform .4s;}
+.service-card:hover .service-icon{transform:scale(1.15) rotate(-5deg);}
+.service-num{position:absolute;top:22px;right:24px;font-family:'Cormorant Garamond',serif;font-size:62px;font-weight:300;color:rgba(201,168,76,.06);line-height:1;transition:color .4s;}
+.service-card:hover .service-num{color:rgba(201,168,76,.12);}
+.service-name{font-family:'Cormorant Garamond',serif;font-size:23px;margin-bottom:11px;}
+.service-desc{font-size:13px;line-height:1.7;color:rgba(253,248,244,.4);margin-bottom:22px;}
+.service-link{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);text-decoration:none;display:flex;align-items:center;gap:8px;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;cursor:none;}
+.service-card:hover .service-link{opacity:1;transform:translateY(0);}
+.service-link::after{content:'→';}
+/* WHY */
+#why{background:var(--black);position:relative;overflow:hidden;}
+#why::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 50%,rgba(201,168,76,.05),transparent 70%);}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;}
+.why-big-num{font-family:'Cormorant Garamond',serif;font-size:190px;font-weight:300;line-height:1;color:rgba(201,168,76,.05);position:absolute;top:-30px;left:-10px;pointer-events:none;}
+.why-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative;z-index:1;margin-top:54px;}
+.why-card{border:1px solid rgba(201,168,76,.12);padding:26px 22px;background:rgba(201,168,76,.02);transition:border-color .4s,background .4s;cursor:none;}
+.why-card:hover{border-color:rgba(201,168,76,.38);background:rgba(201,168,76,.05);}
+.why-card-icon{font-size:26px;margin-bottom:12px;}
+.why-card-title{font-family:'Cormorant Garamond',serif;font-size:19px;margin-bottom:7px;color:var(--gold-light);}
+.why-card-desc{font-size:12px;line-height:1.65;color:rgba(253,248,244,.42);}
+.why-text-col{position:relative;z-index:1;}
+.why-text-col p{font-size:14px;line-height:1.9;color:rgba(253,248,244,.52);margin-bottom:18px;}
+.why-stats{display:flex;gap:36px;margin-top:38px;flex-wrap:wrap;}
+.stat-item{display:flex;flex-direction:column;gap:4px;}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:42px;font-weight:300;color:var(--gold);}
+.stat-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(253,248,244,.4);}
+/* ABOUT */
+#about{background:var(--black2);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;margin-top:56px;}
+.about-img-placeholder{aspect-ratio:3/4;background:linear-gradient(135deg,#1a1710,#0f0d07);border:1px solid rgba(201,168,76,.15);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;position:relative;overflow:hidden;}
+.about-img-placeholder::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 60% 40%,rgba(201,168,76,.08),transparent 70%);}
+.about-img-emoji{font-size:86px;opacity:.48;}
+.about-img-tag{position:absolute;bottom:22px;left:22px;background:var(--gold);color:var(--black);font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:8px 16px;}
+.about-accent-box{position:absolute;top:-18px;right:-18px;width:90px;height:90px;border:1px solid rgba(201,168,76,.2);}
+.about-image-box{position:relative;}
+.about-text p{font-size:14px;line-height:1.9;color:rgba(253,248,244,.52);margin-bottom:18px;}
+.about-values{display:flex;flex-direction:column;gap:0;margin-top:28px;}
+.about-val{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(201,168,76,.08);}
+.about-val:last-child{border-bottom:none;}
+.about-val-icon{font-size:18px;margin-top:3px;flex-shrink:0;}
+.about-val-title{font-family:'Cormorant Garamond',serif;font-size:18px;margin-bottom:4px;color:var(--gold-light);}
+.about-val-desc{font-size:12px;color:rgba(253,248,244,.38);line-height:1.6;}
+/* PRICING */
+#pricing{background:var(--black);}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:54px;}
+.pricing-card{border:1px solid rgba(201,168,76,.13);padding:42px 32px;position:relative;overflow:hidden;transition:border-color .4s,transform .4s;cursor:none;}
+.pricing-card:hover{border-color:rgba(201,168,76,.48);transform:translateY(-6px);}
+.pricing-card.featured{border-color:var(--gold);background:linear-gradient(135deg,rgba(201,168,76,.08),transparent 60%);}
+.pricing-badge{position:absolute;top:-1px;right:24px;background:var(--gold);color:var(--black);font-size:9px;letter-spacing:3px;text-transform:uppercase;padding:6px 14px;}
+.pricing-tier{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;}
+.pricing-name{font-family:'Cormorant Garamond',serif;font-size:27px;margin-bottom:7px;}
+.pricing-sub{font-size:12px;color:rgba(253,248,244,.36);margin-bottom:30px;}
+.pricing-items{list-style:none;margin-bottom:34px;}
+.pricing-items li{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid rgba(201,168,76,.07);font-size:13px;color:rgba(253,248,244,.68);}
+.pricing-items li:last-child{border-bottom:none;}
+.pricing-items li span:last-child{color:var(--gold-light);font-family:'Cormorant Garamond',serif;font-size:16px;}
+.pricing-cta{display:block;text-align:center;padding:13px;font-size:10px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(201,168,76,.28);color:var(--gold);transition:background .3s,color .3s,border-color .3s;cursor:none;}
+.pricing-cta:hover,.pricing-card.featured .pricing-cta{background:var(--gold);color:var(--black);border-color:var(--gold);}
+/* GALLERY */
+#gallery{background:var(--black2);}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:54px;}
+.gallery-item{position:relative;overflow:hidden;background:#1a1a14;border:1px solid rgba(201,168,76,.1);cursor:none;aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;transition:border-color .4s;}
+.gallery-item:hover{border-color:rgba(201,168,76,.38);}
+.gallery-item:nth-child(2){grid-row:span 2;aspect-ratio:auto;}
+.gallery-before-after{position:absolute;inset:0;display:flex;overflow:hidden;}
+.ba-side{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:7px;}
+.ba-left{background:linear-gradient(135deg,#1c1c14,#0f0f08);}
+.ba-right{background:linear-gradient(135deg,#14120a,#1a1710);border-left:1px solid rgba(201,168,76,.15);}
+.ba-emoji{font-size:44px;opacity:.6;filter:saturate(.3);transition:all .4s;}
+.ba-right .ba-emoji{opacity:1;filter:saturate(1.2) brightness(1.1);}
+.gallery-item:hover .ba-emoji{transform:scale(1.1);}
+.ba-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:rgba(201,168,76,.48);}
+.ba-right .ba-label{color:var(--gold);}
+.gallery-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--gold);z-index:2;transform:translateX(-50%);}
+.gallery-divider::before,.gallery-divider::after{content:'';position:absolute;left:50%;transform:translateX(-50%);width:9px;height:9px;border-radius:50%;background:var(--gold);}
+.gallery-divider::before{top:0;}
+.gallery-divider::after{bottom:0;}
+.gallery-label{position:absolute;bottom:13px;left:13px;right:13px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:2px;text-transform:uppercase;z-index:3;}
+.gallery-tag{background:rgba(10,10,10,.84);backdrop-filter:blur(8px);padding:5px 11px;color:var(--gold-pale);border:1px solid rgba(201,168,76,.18);}
+/* CONTACT */
+#contact{background:var(--black);position:relative;}
+#contact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 60% at 50% 0%,rgba(201,168,76,.05),transparent 70%);}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:66px;margin-top:56px;position:relative;z-index:1;}
+.contact-block{padding:26px 0;border-bottom:1px solid rgba(201,168,76,.09);}
+.contact-block:first-child{padding-top:0;}
+.contact-block:last-child{border-bottom:none;}
+.contact-block-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.contact-block-val{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:4px;line-height:1.4;}
+.contact-block-sub{font-size:13px;color:rgba(253,248,244,.38);line-height:1.65;}
+.contact-block a{color:var(--gold-light);text-decoration:none;transition:color .3s;cursor:none;}
+.contact-block a:hover{color:var(--gold);}
+.social-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:11px;}
+.social-btn{display:flex;align-items:center;gap:7px;padding:9px 16px;border:1px solid rgba(201,168,76,.2);color:rgba(253,248,244,.6);font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .3s;cursor:none;}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.06);}
+.social-btn svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
+.map-box{position:relative;overflow:hidden;border:1px solid rgba(201,168,76,.14);}
+.map-iframe{width:100%;height:100%;min-height:430px;border:none;filter:grayscale(.75) invert(.9) hue-rotate(180deg) brightness(.75) contrast(1.1);opacity:.85;}
+.map-overlay-tag{position:absolute;bottom:15px;left:15px;background:rgba(10,10,10,.93);backdrop-filter:blur(8px);border:1px solid rgba(201,168,76,.22);padding:12px 17px;}
+.map-tag-name{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold-light);}
+.map-tag-addr{font-size:11px;color:rgba(253,248,244,.42);margin-top:2px;}
+/* BOOKING */
+#booking{background:linear-gradient(135deg,#0e0e08,#0a0a0a 50%,#100d06);text-align:center;padding:130px 56px;position:relative;overflow:hidden;}
+#booking::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 50% 80% at 50% 50%,rgba(201,168,76,.07),transparent 70%);}
+.booking-content{position:relative;z-index:1;}
+.booking-title{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,6vw,78px);font-weight:300;line-height:1.1;margin-bottom:22px;}
+.booking-sub{font-size:14px;color:rgba(253,248,244,.46);margin-bottom:50px;line-height:1.8;}
+.booking-form{display:flex;gap:0;max-width:530px;margin:0 auto 50px;border:1px solid rgba(201,168,76,.3);}
+.booking-form input{flex:1;background:transparent;border:none;padding:16px 21px;color:var(--white);font-family:'Jost',sans-serif;font-size:13px;letter-spacing:1px;outline:none;cursor:none;}
+.booking-form input::placeholder{color:rgba(253,248,244,.26);}
+.booking-form button{background:var(--gold);color:var(--black);border:none;padding:16px 28px;font-family:'Jost',sans-serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;cursor:none;transition:background .3s;white-space:nowrap;}
+.booking-form button:hover{background:var(--gold-light);}
+.booking-info{display:flex;gap:46px;justify-content:center;flex-wrap:wrap;}
+.info-item{display:flex;flex-direction:column;gap:5px;}
+.info-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
+.info-val{font-family:'Cormorant Garamond',serif;font-size:17px;}
+/* FOOTER */
+footer{background:#060605;padding:0;border-top:1px solid rgba(201,168,76,.1);}
+.footer-top{padding:58px 56px 38px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:46px;}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:27px;letter-spacing:5px;color:var(--gold);text-transform:uppercase;margin-bottom:13px;}
+.footer-brand-name span{font-style:italic;color:var(--gold-light);}
+.footer-brand-desc{font-size:13px;line-height:1.8;color:rgba(253,248,244,.32);margin-bottom:22px;}
+.footer-social-row{display:flex;gap:10px;flex-wrap:wrap;}
+.footer-social-btn{display:flex;align-items:center;justify-content:center;width:37px;height:37px;border:1px solid rgba(201,168,76,.18);color:rgba(253,248,244,.45);transition:all .3s;cursor:none;text-decoration:none;}
+.footer-social-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.07);}
+.footer-social-btn svg{width:15px;height:15px;fill:currentColor;}
+.footer-col-title{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.footer-col-links{display:flex;flex-direction:column;gap:11px;}
+.footer-col-links a{font-size:13px;color:rgba(253,248,244,.38);text-decoration:none;transition:color .3s;cursor:none;}
+.footer-col-links a:hover{color:var(--gold-light);}
+.footer-col-info{display:flex;flex-direction:column;gap:11px;}
+.footer-col-info span{font-size:13px;color:rgba(253,248,244,.36);line-height:1.5;}
+.footer-divider{border:none;border-top:1px solid rgba(201,168,76,.07);margin:0 56px;}
+.footer-bottom{padding:20px 56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+.footer-copy{font-size:11px;color:rgba(253,248,244,.22);letter-spacing:.4px;}
+.footer-dev{font-size:11px;color:rgba(253,248,244,.28);letter-spacing:.4px;display:flex;align-items:center;gap:7px;}
+.footer-dev a{color:var(--gold);text-decoration:none;font-weight:500;letter-spacing:1px;transition:color .3s;cursor:none;}
+.footer-dev a:hover{color:var(--gold-light);}
+.footer-dev-heart{color:#d4a5a0;font-size:13px;animation:pulse-heart 1.6s ease-in-out infinite;display:inline-block;}
+@keyframes pulse-heart{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+/* CHATBOT */
+.chat-fab{position:fixed;bottom:34px;right:34px;width:62px;height:62px;background:linear-gradient(135deg,var(--gold) 0%,var(--gold-light) 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:none;z-index:200;box-shadow:0 8px 28px rgba(201,168,76,.45),0 0 0 1px rgba(201,168,76,.2);transition:transform .3s,box-shadow .3s;border:none;}
+.chat-fab:hover{transform:scale(1.08);box-shadow:0 12px 40px rgba(201,168,76,.55),0 0 0 1px rgba(201,168,76,.3);}
+.chat-pulse{position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--gold);opacity:0;animation:pulse-ring 2.5s ease-out infinite;}
+@keyframes pulse-ring{0%{transform:scale(1);opacity:.6;}100%{transform:scale(1.55);opacity:0;}}
+.chat-window{position:fixed;bottom:110px;right:34px;width:372px;background:#0e0e0a;border:1px solid rgba(201,168,76,.2);z-index:200;display:none;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.72);transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .4s;transform:translateY(20px);opacity:0;}
+.chat-window.open{display:flex;transform:translateY(0);opacity:1;}
+.chat-header{background:linear-gradient(90deg,#181510,#0d0b07);padding:15px 19px;display:flex;align-items:center;gap:11px;border-bottom:1px solid rgba(201,168,76,.11);}
+.chat-ai-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 0 14px rgba(201,168,76,.28);}
+.chat-header-info{flex:1;}
+.chat-name{font-family:'Cormorant Garamond',serif;font-size:17px;color:var(--gold-light);}
+.chat-status{font-size:10px;color:rgba(253,248,244,.36);letter-spacing:1px;display:flex;align-items:center;gap:5px;margin-top:2px;}
+.chat-status-dot{width:6px;height:6px;border-radius:50%;background:#4caf75;display:inline-block;animation:blink 2s ease-in-out infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.35;}}
+.chat-close{background:none;border:none;color:rgba(253,248,244,.3);font-size:22px;cursor:none;transition:color .3s;line-height:1;}
+.chat-close:hover{color:var(--gold);}
+.chat-messages{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;max-height:310px;overflow-y:auto;min-height:160px;}
+.chat-messages::-webkit-scrollbar{width:2px;}
+.chat-messages::-webkit-scrollbar-thumb{background:rgba(201,168,76,.28);}
+.msg{display:flex;gap:7px;animation:msgin .3s ease forwards;opacity:0;transform:translateY(8px);}
+@keyframes msgin{to{opacity:1;transform:translateY(0);}}
+.msg.bot .bubble{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.1);color:rgba(253,248,244,.8);border-radius:0 13px 13px 13px;}
+.msg.user{justify-content:flex-end;}
+.msg.user .bubble{background:var(--gold);color:var(--black);border-radius:13px 0 13px 13px;}
+.bubble{padding:9px 13px;font-size:13px;line-height:1.55;max-width:260px;}
+.bot-av-sm{width:25px;height:25px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-light));display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.chat-quick-btns{padding:0 13px 11px;display:flex;flex-wrap:wrap;gap:6px;}
+.quick-btn{background:transparent;border:1px solid rgba(201,168,76,.2);color:var(--gold);padding:6px 12px;font-family:'Jost',sans-serif;font-size:11px;letter-spacing:1px;cursor:none;transition:background .3s,border-color .3s;}
+.quick-btn:hover{background:rgba(201,168,76,.09);border-color:var(--gold);}
+.chat-input-row{display:flex;border-top:1px solid rgba(201,168,76,.09);}
+.chat-input{flex:1;background:transparent;border:none;padding:12px 14px;color:var(--white);font-family:'Jost',sans-serif;font-size:13px;outline:none;cursor:none;}
+.chat-input::placeholder{color:rgba(253,248,244,.2);}
+.chat-send{background:none;border:none;padding:0 15px;cursor:none;color:var(--gold);font-size:18px;transition:transform .2s;}
+.chat-send:hover{transform:translateX(3px);}
+.chat-powered{padding:6px 17px;text-align:center;font-size:10px;color:rgba(253,248,244,.18);letter-spacing:.8px;border-top:1px solid rgba(201,168,76,.05);}
+.chat-powered span{color:rgba(201,168,76,.38);}
+/* Reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-d1{transition-delay:.1s;}.reveal-d2{transition-delay:.2s;}.reveal-d3{transition-delay:.3s;}.reveal-d4{transition-delay:.4s;}
+@media(max-width:1100px){
+  nav{padding:18px 24px;}.nav-links{display:none;}
+  section{padding:76px 24px;}
+  .hero-content{padding:0 24px;}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .why-grid,.about-grid,.contact-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;}
+  .gallery-item:nth-child(2){grid-row:span 1;aspect-ratio:3/4;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:30px;padding:40px 24px 28px;}
+  .footer-divider{margin:0 24px;}
+  .footer-bottom{padding:18px 24px;}
+  #booking{padding:86px 24px;}
+  .booking-info{gap:26px;}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Lumi<span>ère</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#why">Why Us</a>
+    <a href="#about">About</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#booking" class="nav-cta">Book Now</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-content">
+    <div class="hero-pre">Kolkata's Premier Luxury Salon</div>
+    <h1 class="hero-title">Glow Like<br><em>Never Before</em></h1>
+    <p class="hero-sub">Where artistry meets indulgence. Experience bespoke beauty rituals crafted for the modern woman — in the heart of Kolkata.</p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Reserve Your Experience</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <svg viewBox="0 0 120 120">
+      <defs><path id="ct" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+      <text font-family="Jost" font-size="9" letter-spacing="4.2" fill="rgba(201,168,76,.52)"><textPath href="#ct">LUXURY · BEAUTY · SPA · KOLKATA · </textPath></text>
+    </svg>
+    <div class="hero-badge-inner">✦</div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Hair Artistry</div><div class="marquee-item">Luxury Facials</div><div class="marquee-item">Bridal Makeup</div><div class="marquee-item">Aromatherapy Spa</div><div class="marquee-item">Gold Treatments</div><div class="marquee-item">Nail Couture</div>
+    <div class="marquee-item">Hair Artistry</div><div class="marquee-item">Luxury Facials</div><div class="marquee-item">Bridal Makeup</div><div class="marquee-item">Aromatherapy Spa</div><div class="marquee-item">Gold Treatments</div><div class="marquee-item">Nail Couture</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal">Our Offerings</div>
+  <h2 class="section-title reveal reveal-d1">Rituals of <em>Radiance</em></h2>
+  <div class="services-grid">
+    <div class="service-card reveal reveal-d1"><span class="service-num">01</span><span class="service-icon">✂️</span><div class="service-name">Haircut & Styling</div><div class="service-desc">Precision cuts and transformative styles crafted by master stylists. From editorial cuts to everyday elegance.</div><a href="#booking" class="service-link">Book Now</a></div>
+    <div class="service-card reveal reveal-d2"><span class="service-num">02</span><span class="service-icon">🌸</span><div class="service-name">Luxury Facial</div><div class="service-desc">Bespoke skincare rituals using rare botanical extracts and 24K gold serums for luminous, ageless skin.</div><a href="#booking" class="service-link">Book Now</a></div>
+    <div class="service-card reveal reveal-d3"><span class="service-num">03</span><span class="service-icon">💄</span><div class="service-name">Artisan Makeup</div><div class="service-desc">From bridal couture to evening glam — professional makeup artistry that celebrates your unique beauty.</div><a href="#booking" class="service-link">Book Now</a></div>
+    <div class="service-card reveal reveal-d4"><span class="service-num">04</span><span class="service-icon">🧖‍♀️</span><div class="service-name">Spa & Wellness</div><div class="service-desc">Immerse in therapeutic massages, body wraps, and detox treatments designed to restore harmony and glow.</div><a href="#booking" class="service-link">Book Now</a></div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-text-col">
+      <div class="section-label reveal">The Lumière Difference</div>
+      <h2 class="section-title reveal reveal-d1">Why Choose <em>Us?</em></h2>
+      <p class="reveal reveal-d2">We don't just style — we transform. At Lumière, every client is a canvas and every treatment is an art form. Our philosophy blends global beauty techniques with the warmth of Kolkata's rich culture, delivering results that speak for themselves.</p>
+      <p class="reveal reveal-d2">From the moment you walk through our doors, you're immersed in a world of bespoke luxury — curated entirely for you.</p>
+      <div class="why-stats reveal reveal-d3">
+        <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Years of Artistry</div></div>
+        <div class="stat-item"><div class="stat-num">8K+</div><div class="stat-label">Happy Clients</div></div>
+        <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">Expert Stylists</div></div>
+        <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Avg. Rating</div></div>
+      </div>
+    </div>
+    <div style="position:relative;">
+      <div class="why-big-num">12</div>
+      <div class="why-cards">
+        <div class="why-card reveal reveal-d1"><div class="why-card-icon">🏆</div><div class="why-card-title">Award Winning</div><div class="why-card-desc">Recognized as Kolkata's best luxury salon 3 years running.</div></div>
+        <div class="why-card reveal reveal-d2"><div class="why-card-icon">🌿</div><div class="why-card-title">Clean Beauty</div><div class="why-card-desc">Only premium, cruelty-free, and skin-safe products used.</div></div>
+        <div class="why-card reveal reveal-d3"><div class="why-card-icon">✨</div><div class="why-card-title">Personalised Care</div><div class="why-card-desc">Every treatment tailored to your unique skin and hair needs.</div></div>
+        <div class="why-card reveal reveal-d4"><div class="why-card-icon">🔒</div><div class="why-card-title">Hygienic & Safe</div><div class="why-card-desc">Hospital-grade sanitation protocols for complete peace of mind.</div></div>
+        <div class="why-card reveal reveal-d1"><div class="why-card-icon">👰</div><div class="why-card-title">Bridal Experts</div><div class="why-card-desc">Kolkata's most sought-after bridal makeup and styling team.</div></div>
+        <div class="why-card reveal reveal-d2"><div class="why-card-icon">🕐</div><div class="why-card-title">On-Time Promise</div><div class="why-card-desc">We respect your schedule. No waiting, ever guaranteed.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-image-box reveal">
+      <div class="about-accent-box"></div>
+      <div class="about-img-placeholder">
+        <div class="about-img-emoji">💆‍♀️</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:17px;color:rgba(201,168,76,.48);letter-spacing:3px;font-style:italic;">Est. 2012</div>
+        <div class="about-img-tag">Lumière, Kolkata</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label reveal">Our Story</div>
+      <h2 class="section-title reveal reveal-d1">A Decade of <em>Glow</em></h2>
+      <p class="reveal reveal-d2">Founded in 2012 by beauty visionary Meera Chatterjee, Lumière Salon & Spa was born from a simple belief — every woman deserves to feel extraordinary. What began as a boutique studio in South Kolkata has grown into the city's most celebrated luxury beauty destination.</p>
+      <p class="reveal reveal-d2">Our team of internationally trained stylists, skincare specialists, and wellness therapists bring global expertise with a deeply personal touch. We believe beauty is not a standard — it's an expression.</p>
+      <div class="about-values reveal reveal-d3">
+        <div class="about-val"><div class="about-val-icon">🌸</div><div><div class="about-val-title">Our Mission</div><div class="about-val-desc">To empower every woman with confidence through world-class beauty in a space that feels like home.</div></div></div>
+        <div class="about-val"><div class="about-val-icon">👁️</div><div><div class="about-val-title">Our Vision</div><div class="about-val-desc">To be Eastern India's most iconic luxury salon — where tradition meets transformation, every single day.</div></div></div>
+        <div class="about-val"><div class="about-val-icon">💛</div><div><div class="about-val-title">Our Values</div><div class="about-val-desc">Artistry, Integrity, Inclusion, Sustainability — woven into every service we offer.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-label reveal">Investment in You</div>
+  <h2 class="section-title reveal reveal-d1">Our <em>Pricing</em></h2>
+  <p class="reveal reveal-d2" style="font-size:13px;color:rgba(253,248,244,.4);line-height:1.8;max-width:480px;margin-bottom:0;">Transparent luxury. Every treatment is a curated experience worth every rupee.</p>
+  <div class="pricing-grid">
+    <div class="pricing-card reveal reveal-d1"><div class="pricing-tier">Essential</div><div class="pricing-name">The Refresh</div><div class="pricing-sub">Perfect for a single radiant session</div><ul class="pricing-items"><li><span>Haircut & Blow Dry</span><span>₹1,200</span></li><li><span>Express Facial</span><span>₹1,800</span></li><li><span>Eyebrow Shaping</span><span>₹400</span></li><li><span>Nail Polish</span><span>₹600</span></li><li><span>Head Massage</span><span>₹900</span></li></ul><a href="#booking" class="pricing-cta">Book a Slot</a></div>
+    <div class="pricing-card featured reveal reveal-d2"><div class="pricing-badge">Most Loved</div><div class="pricing-tier">Signature</div><div class="pricing-name">The Lumière</div><div class="pricing-sub">Our iconic full-day pampering ritual</div><ul class="pricing-items"><li><span>Hair Color + Treatment</span><span>₹3,500</span></li><li><span>Gold Luxury Facial</span><span>₹4,200</span></li><li><span>Bridal Makeup Trial</span><span>₹5,000</span></li><li><span>Aromatherapy Massage</span><span>₹3,800</span></li><li><span>Gel Manicure + Pedi</span><span>₹2,200</span></li></ul><a href="#booking" class="pricing-cta">Book Now</a></div>
+    <div class="pricing-card reveal reveal-d3"><div class="pricing-tier">Couture</div><div class="pricing-name">Bridal Suite</div><div class="pricing-sub">Your wedding day, perfected</div><ul class="pricing-items"><li><span>Bridal Makeup + Draping</span><span>₹18,000</span></li><li><span>Pre-bridal Package</span><span>₹12,000</span></li><li><span>Mehndi Application</span><span>₹4,500</span></li><li><span>Hair Styling (Updo)</span><span>₹3,500</span></li><li><span>Full Day Assistance</span><span>₹8,000</span></li></ul><a href="#booking" class="pricing-cta">Enquire Now</a></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-label reveal">Transformations</div>
+  <h2 class="section-title reveal reveal-d1">Before <em>& After</em></h2>
+  <p class="reveal reveal-d2" style="font-size:13px;color:rgba(253,248,244,.4);line-height:1.8;margin-bottom:0;">Real results, real glow. Witness the Lumière difference.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal reveal-d1"><div class="gallery-before-after"><div class="ba-side ba-left"><div class="ba-emoji">👩</div><div class="ba-label">Before</div></div><div class="gallery-divider"></div><div class="ba-side ba-right"><div class="ba-emoji">👸</div><div class="ba-label">After</div></div></div><div class="gallery-label"><span class="gallery-tag">Hair Color</span></div></div>
+    <div class="gallery-item reveal reveal-d2"><div class="gallery-before-after" style="flex-direction:column;"><div class="ba-side ba-left" style="flex:1;flex-direction:row;gap:14px;"><div style="display:flex;flex-direction:column;align-items:center;gap:7px;"><div class="ba-emoji" style="font-size:46px;">🙍‍♀️</div><div class="ba-label">Before</div></div><div style="display:flex;align-items:center;color:var(--gold);font-size:24px;">→</div><div style="display:flex;flex-direction:column;align-items:center;gap:7px;"><div class="ba-emoji" style="font-size:46px;opacity:1;filter:saturate(1.2);">💁‍♀️</div><div class="ba-label" style="color:var(--gold);">After</div></div></div><div style="background:#0f0d07;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-top:1px solid rgba(201,168,76,.1);"><div class="ba-emoji" style="opacity:.55;filter:saturate(.2);font-size:46px;">🧖‍♀️</div><div style="font-family:'Cormorant Garamond',serif;font-size:13px;color:rgba(201,168,76,.5);letter-spacing:2px;">Skin Renewal</div></div></div><div class="gallery-label"><span class="gallery-tag">Facial + Glow</span></div></div>
+    <div class="gallery-item reveal reveal-d3"><div class="gallery-before-after"><div class="ba-side ba-left"><div class="ba-emoji">💇‍♀️</div><div class="ba-label">Before</div></div><div class="gallery-divider"></div><div class="ba-side ba-right"><div class="ba-emoji">🌟</div><div class="ba-label">After</div></div></div><div class="gallery-label"><span class="gallery-tag">Bridal Makeup</span></div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label reveal">Find Us</div>
+  <h2 class="section-title reveal reveal-d1">Visit & <em>Connect</em></h2>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-block reveal">
+        <div class="contact-block-label">📍 Address</div>
+        <div class="contact-block-val">42A, Park Street, 3rd Floor</div>
+        <div class="contact-block-sub">Near Park Hotel, Kolkata — 700016<br>West Bengal, India</div>
+      </div>
+      <div class="contact-block reveal reveal-d1">
+        <div class="contact-block-label">📞 Phone & WhatsApp</div>
+        <div class="contact-block-val"><a href="tel:+919830000000">+91 98300 00000</a></div>
+        <div class="contact-block-sub"><a href="tel:+913322221111">+91 33 2222 1111</a> (Landline)</div>
+      </div>
+      <div class="contact-block reveal reveal-d2">
+        <div class="contact-block-label">✉️ Email</div>
+        <div class="contact-block-val"><a href="/cdn-cgi/l/email-protection#e48c8188888ba48891898d819681979485ca8d8a"><span class="__cf_email__" data-cfemail="7f171a1313103f130a12161a0d1a0c0f1e511611">[email&#160;protected]</span></a></div>
+        <div class="contact-block-sub">
+          <a href="/cdn-cgi/l/email-protection#dbb9b4b4b0b2b5bca89bb7aeb6b2bea9bea8abbaf5b2b5"><span class="__cf_email__" data-cfemail="ddbfb2b2b6b4b3baae9db1a8b0b4b8afb8aeadbcf3b4b3">[email&#160;protected]</span></a> — Appointments<br>
+          <a href="/cdn-cgi/l/email-protection#2b4959424f4a476b475e46424e594e585b4a054245"><span class="__cf_email__" data-cfemail="3456465d505558745841595d5146514744551a5d5a">[email&#160;protected]</span></a> — Bridal Enquiries
+        </div>
+      </div>
+      <div class="contact-block reveal reveal-d2">
+        <div class="contact-block-label">⏰ Hours</div>
+        <div class="contact-block-val">Monday – Sunday</div>
+        <div class="contact-block-sub">10:00 AM – 9:00 PM · Open all holidays</div>
+      </div>
+      <div class="contact-block reveal reveal-d3">
+        <div class="contact-block-label">🌐 Follow Us</div>
+        <div class="social-row">
+          <a class="social-btn" href="https://instagram.com/lumierespakolkata" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            Instagram
+          </a>
+          <a class="social-btn" href="https://facebook.com/lumierespakolkata" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+          <a class="social-btn" href="https://wa.me/919830000000" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp
+          </a>
+          <a class="social-btn" href="https://youtube.com/@lumierespakolkata" target="_blank">
+            <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            YouTube
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="map-box reveal reveal-d2">
+      <iframe class="map-iframe" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.6956043707407!2d88.35099197601066!3d22.55196113350631!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277188a95bce3%3A0xcc59b9cac3e1ec5e!2sPark%20Street%2C%20Kolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-overlay-tag">
+        <div class="map-tag-name">✦ Lumière Salon & Spa</div>
+        <div class="map-tag-addr">42A Park Street, Kolkata 700016</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-content">
+    <div class="section-label reveal" style="justify-content:center;">Reserve Your Chair</div>
+    <h2 class="booking-title reveal reveal-d1">Your Glow<br><em style="font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold-light);">Awaits You</em></h2>
+    <p class="booking-sub reveal reveal-d2">Join thousands of women who've discovered their most radiant selves at Lumière.<br>Book your experience today.</p>
+    <div class="booking-form reveal reveal-d3">
+      <input type="tel" placeholder="Your Phone Number" id="phone-input">
+      <button onclick="handleBooking()">Book Now</button>
+    </div>
+    <div class="booking-info reveal reveal-d4">
+      <div class="info-item"><div class="info-label">Location</div><div class="info-val">42A Park Street, Kolkata</div></div>
+      <div class="info-item"><div class="info-label">Hours</div><div class="info-val">10am – 9pm Daily</div></div>
+      <div class="info-item"><div class="info-label">Email</div><div class="info-val"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="325a575e5e5d725e475f5b5740574142531c5b5c">[email&#160;protected]</a></div></div>
+      <div class="info-item"><div class="info-label">Call</div><div class="info-val">+91 98300 00000</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Lumi<span>ère</span></div>
+      <p class="footer-brand-desc">Kolkata's most celebrated luxury salon & spa. Where every visit is a ritual of radiance and every client leaves truly transformed.</p>
+      <div class="footer-social-row">
+        <a class="footer-social-btn" href="https://instagram.com/lumierespakolkata" target="_blank" title="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a class="footer-social-btn" href="https://facebook.com/lumierespakolkata" target="_blank" title="Facebook"><svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a class="footer-social-btn" href="https://wa.me/919830000000" target="_blank" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a class="footer-social-btn" href="https://youtube.com/@lumierespakolkata" target="_blank" title="YouTube"><svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+        <a class="footer-social-btn" href="/cdn-cgi/l/email-protection#7a121f1616153a160f17131f081f090a1b541314" title="Email"><svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <div class="footer-col-links">
+        <a href="#services">Services</a>
+        <a href="#why">Why Choose Us</a>
+        <a href="#about">About Us</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+        <a href="#booking">Book Appointment</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-col-links">
+        <a href="#services">Haircut & Styling</a>
+        <a href="#services">Luxury Facials</a>
+        <a href="#services">Bridal Makeup</a>
+        <a href="#services">Spa & Wellness</a>
+        <a href="#services">Nail Couture</a>
+        <a href="#services">Hair Coloring</a>
+        <a href="#services">Gold Treatments</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-col-info">
+        <span>📍 42A, Park Street, 3rd Floor<br>Kolkata — 700016, WB</span>
+        <span>📞 +91 98300 00000</span>
+        <span>📞 +91 33 2222 1111</span>
+        <span>✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bad2dfd6d6d5fad6cfd7d3dfc8dfc9cadb94d3d4">[email&#160;protected]</a></span>
+        <span>✉️ <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="8defe2e2e6e4e3eafecde1f8e0e4e8ffe8fefdeca3e4e3">[email&#160;protected]</a></span>
+        <span>⏰ Daily: 10AM – 9PM</span>
+      </div>
+    </div>
+  </div>
+  <hr class="footer-divider">
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Lumière Salon & Spa, Kolkata. All rights reserved.</div>
+    <div class="footer-dev">
+      Designed &amp; Developed with <span class="footer-dev-heart">♥</span> by
+      <a href="https://evynta.com" target="_blank">Evynta</a>
+    </div>
+  </div>
+</footer>
+
+<!-- AI CHATBOT FAB -->
+<button class="chat-fab" id="chatFab" onclick="toggleChat()" title="Lumière AI Assistant">
+  <div class="chat-pulse"></div>
+  <!-- Geometric AI brain icon -->
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="15" cy="15" r="5.5" stroke="#0a0a0a" stroke-width="1.4" fill="none"/>
+    <circle cx="15" cy="15" r="2" fill="#0a0a0a"/>
+    <!-- Neural spokes -->
+    <line x1="15" y1="9.5" x2="15" y2="5.5" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="15" y1="20.5" x2="15" y2="24.5" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="9.5" y1="15" x2="5.5" y2="15" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="20.5" y1="15" x2="24.5" y2="15" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="10.9" y1="10.9" x2="8.1" y2="8.1" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="19.1" y1="19.1" x2="21.9" y2="21.9" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="19.1" y1="10.9" x2="21.9" y2="8.1" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <line x1="10.9" y1="19.1" x2="8.1" y2="21.9" stroke="#0a0a0a" stroke-width="1.5" stroke-linecap="round"/>
+    <!-- Nodes at tips -->
+    <circle cx="15" cy="5.5" r="1.6" fill="#0a0a0a"/>
+    <circle cx="15" cy="24.5" r="1.6" fill="#0a0a0a"/>
+    <circle cx="5.5" cy="15" r="1.6" fill="#0a0a0a"/>
+    <circle cx="24.5" cy="15" r="1.6" fill="#0a0a0a"/>
+    <circle cx="8.1" cy="8.1" r="1.2" fill="#0a0a0a"/>
+    <circle cx="21.9" cy="21.9" r="1.2" fill="#0a0a0a"/>
+    <circle cx="21.9" cy="8.1" r="1.2" fill="#0a0a0a"/>
+    <circle cx="8.1" cy="21.9" r="1.2" fill="#0a0a0a"/>
+  </svg>
+</button>
+
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <div class="chat-ai-avatar">
+      <svg width="22" height="22" viewBox="0 0 30 30" fill="none">
+        <circle cx="15" cy="15" r="5.5" stroke="#0a0a0a" stroke-width="1.4" fill="none"/>
+        <circle cx="15" cy="15" r="2" fill="#0a0a0a"/>
+        <line x1="15" y1="9.5" x2="15" y2="5.5" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="15" y1="20.5" x2="15" y2="24.5" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="9.5" y1="15" x2="5.5" y2="15" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"/>
+        <line x1="20.5" y1="15" x2="24.5" y2="15" stroke="#0a0a0a" stroke-width="1.6" stroke-linecap="round"/>
+        <circle cx="15" cy="5.5" r="1.5" fill="#0a0a0a"/>
+        <circle cx="15" cy="24.5" r="1.5" fill="#0a0a0a"/>
+        <circle cx="5.5" cy="15" r="1.5" fill="#0a0a0a"/>
+        <circle cx="24.5" cy="15" r="1.5" fill="#0a0a0a"/>
+      </svg>
+    </div>
+    <div class="chat-header-info">
+      <div class="chat-name">Lumière AI</div>
+      <div class="chat-status"><span class="chat-status-dot"></span>AI-Powered · Always Online</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">×</button>
+  </div>
+  <div class="chat-messages" id="chatMessages"></div>
+  <div class="chat-quick-btns">
+    <button class="quick-btn" onclick="quickReply('Book appointment')">📅 Book</button>
+    <button class="quick-btn" onclick="quickReply('Show price list')">💰 Prices</button>
+    <button class="quick-btn" onclick="quickReply('Today offers')">🎁 Offers</button>
+    <button class="quick-btn" onclick="quickReply('Location and hours')">📍 Location</button>
+    <button class="quick-btn" onclick="quickReply('Bridal packages')">👰 Bridal</button>
+    <button class="quick-btn" onclick="quickReply('Contact email')">✉️ Email</button>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Ask me anything…" onkeydown="handleKey(event)">
+    <button class="chat-send" onclick="sendChat()">→</button>
+  </div>
+  <div class="chat-powered">Powered by <span>Lumière AI</span> · Built by <span>Evynta</span></div>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+// Cursor
+const cursor=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+document.querySelectorAll('a,button,.service-card,.pricing-card,.gallery-item,.quick-btn,.why-card,.social-btn,.footer-social-btn').forEach(el=>{
+  el.addEventListener('mouseenter',()=>ring.classList.add('hover'));
+  el.addEventListener('mouseleave',()=>ring.classList.remove('hover'));
+});
+
+// Reveal
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target);}}),{threshold:.09});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// Chat
+let chatOpen=false,chatStarted=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  const win=document.getElementById('chatWindow');
+  if(chatOpen){
+    win.style.display='flex';
+    setTimeout(()=>win.classList.add('open'),10);
+    if(!chatStarted){chatStarted=true;setTimeout(()=>addMsg('bot','Namaste! 🌸 I\'m Lumière\'s AI assistant. I can help you <strong>book appointments</strong>, check <strong>prices</strong>, discover <strong>today\'s offers</strong>, find our <strong>location</strong>, and more. How can I assist you?'),380);}
+  } else {
+    win.classList.remove('open');
+    setTimeout(()=>win.style.display='none',400);
+  }
+}
+function addMsg(type,text){
+  const box=document.getElementById('chatMessages');
+  const d=document.createElement('div');d.className='msg '+type;
+  if(type==='bot'){d.innerHTML=`<div class="bot-av-sm"><svg width="13" height="13" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="5.5" stroke="#0a0a0a" stroke-width="1.4" fill="none"/><circle cx="15" cy="15" r="2" fill="#0a0a0a"/><line x1="15" y1="9.5" x2="15" y2="5.5" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/><line x1="15" y1="20.5" x2="15" y2="24.5" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/><line x1="9.5" y1="15" x2="5.5" y2="15" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/><line x1="20.5" y1="15" x2="24.5" y2="15" stroke="#0a0a0a" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="bubble">${text}</div>`;}
+  else{d.innerHTML=`<div class="bubble">${text}</div>`;}
+  box.appendChild(d);box.scrollTop=box.scrollHeight;
+}
+function typingThen(text,delay=900){
+  setTimeout(()=>addMsg('bot','<em style="opacity:.45;font-style:italic;font-size:12px;">typing…</em>'),300);
+  setTimeout(()=>{const box=document.getElementById('chatMessages');const dots=box.querySelector('.msg.bot:last-child');if(dots)dots.remove();addMsg('bot',text);},delay);
+}
+const R={
+  'book appointment':()=>typingThen("Wonderful! 💫<br><br>📞 <strong>Call:</strong> +91 98300 00000<br>💬 <strong>WhatsApp:</strong> +91 98300 00000<br>✉️ <strong>Email:</strong> bookings@lumierespa.in<br><br>Or share your number — we'll call back in 10 mins!"),
+  'show price list':()=>typingThen("Here's a quick price guide 💰:<br><br>✂️ Haircut — from <strong>₹1,200</strong><br>🌸 Facial — from <strong>₹1,800</strong><br>💄 Bridal Makeup — from <strong>₹18,000</strong><br>🧖 Spa Massage — from <strong>₹3,800</strong><br>💅 Gel Manicure — from <strong>₹1,400</strong><br><br>Scroll up for the full pricing table! ✨"),
+  'today offers':()=>typingThen("🎁 <strong>Today's Exclusive Offers:</strong><br><br>⭐ 20% off all facial treatments<br>⭐ Free head massage with any haircut<br>⭐ 15% off bridal package bookings<br>⭐ Buy 2 services, get 10% off total<br><br>Call us to avail — valid today only! 🌟"),
+  'location and hours':()=>typingThen("📍 <strong>Lumière Salon & Spa</strong><br>42A, Park Street, 3rd Floor<br>Near Park Hotel, Kolkata — 700016<br><br>⏰ <strong>Open Daily:</strong> 10:00 AM – 9:00 PM<br>📞 +91 98300 00000<br>✉️ hello@lumierespa.in"),
+  'bridal packages':()=>typingThen("👰 <strong>Bridal Packages:</strong><br><br>💍 Bridal Makeup + Draping — <strong>₹18,000</strong><br>💆 Pre-bridal Package — <strong>₹12,000</strong><br>🌿 Mehndi Application — <strong>₹4,500</strong><br>💁 Hair Styling Updo — <strong>₹3,500</strong><br>👗 Full Day Assistance — <strong>₹8,000</strong><br><br>Email: <strong>bridal@lumierespa.in</strong> for custom quotes!"),
+  'contact email':()=>typingThen("✉️ <strong>Our Email Addresses:</strong><br><br>🌸 General: <strong>hello@lumierespa.in</strong><br>📅 Bookings: <strong>bookings@lumierespa.in</strong><br>👰 Bridal: <strong>bridal@lumierespa.in</strong><br><br>We respond within 2 hours!"),
+  'default':(msg)=>typing
